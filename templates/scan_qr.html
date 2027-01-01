@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Scan QR Code{% endblock %}
+
+{% block content %}
+
+<div class="form-container wide">
+
+    <h2 class="text-center">
+        QR Code Pickup Verification
+    </h2>
+
+    <p class="text-center text-muted">
+        Scan the QR code displayed by the restaurant.
+    </p>
+
+    <div id="reader"></div>
+
+    <div id="scan-result"
+         class="alert d-none mt-3">
+    </div>
+
+    <hr>
+
+    <h5>Manual QR Token Entry</h5>
+
+    <form id="manual-form">
+
+        <input type="text"
+               id="manual-token"
+               class="form-control mb-3"
+               placeholder="Paste QR token"
+               required>
+
+        <button class="btn btn-success w-100">
+            Verify Pickup
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('volunteer_dashboard') }}"
+       class="btn btn-secondary w-100 mt-3">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+
+const verifyUrl =
+    {{ url_for('verify_pickup') | tojson }};
+
+const resultBox =
+    document.getElementById("scan-result");
+
+
+async function verifyToken(token) {
+
+    resultBox.className = "alert alert-info mt-3";
+
+    resultBox.textContent = "Verifying QR code...";
+
+    try {
+
+        const response = await fetch(verifyUrl, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                token: token
+            })
+
+        });
+
+        const data = await response.json();
+
+        resultBox.className = data.success
+            ? "alert alert-success mt-3"
+            : "alert alert-danger mt-3";
+
+        resultBox.textContent = data.message;
+
+    } catch (error) {
+
+        resultBox.className = "alert alert-danger mt-3";
+
+        resultBox.textContent =
+            "Unable to contact server.";
+
+    }
+
+}
+
+
+document.getElementById("manual-form")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const token = document.getElementById(
+        "manual-token"
+    ).value.trim();
+
+    if (token) {
+        verifyToken(token);
+    }
+
+});
+
+
+if (typeof Html5Qrcode !== "undefined") {
+
+    const scanner = new Html5Qrcode("reader");
+
+    Html5Qrcode.getCameras().then(function(cameras) {
+
+        if (cameras.length > 0) {
+
+            scanner.start(
+
+                cameras[0].id,
+
+                {
+                    fps: 10,
+                    qrbox: 250
+                },
+
+                function(decodedText) {
+
+                    scanner.stop();
+
+                    verifyToken(decodedText);
+
+                }
+
+            ).catch(function(error) {
+
+                resultBox.className =
+                    "alert alert-warning mt-3";
+
+                resultBox.textContent =
+                    "Camera unavailable. Use manual token entry.";
+
+            });
+
+        }
+
+    }).catch(function() {
+
+        resultBox.className =
+            "alert alert-warning mt-3";
+
+        resultBox.textContent =
+            "Camera permission unavailable.";
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

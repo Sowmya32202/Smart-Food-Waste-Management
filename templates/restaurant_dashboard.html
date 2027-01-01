@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Restaurant Dashboard</h2>
+
+    <a href="{{ url_for('new_donation') }}"
+       class="btn btn-success">
+        + Add Food Donation
+    </a>
+</div>
+
+<h4 class="mt-4">My Food Donations</h4>
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover">
+
+    <thead class="table-success">
+        <tr>
+            <th>Food Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Pickup Deadline</th>
+            <th>Status</th>
+            <th>Matching</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for donation in donations %}
+
+        <tr>
+            <td>{{ donation.food_name }}</td>
+            <td>{{ donation.category }}</td>
+            <td>{{ donation.quantity }}</td>
+            <td>{{ donation.pickup_deadline }}</td>
+            <td>{{ donation.status }}</td>
+
+            <td>
+                <a href="{{ url_for(
+                    'matches',
+                    donation_id=donation.id
+                ) }}" class="btn btn-sm btn-outline-success">
+                    View NGOs
+                </a>
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="6" class="text-center">
+                No donations added yet.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+</div>
+
+
+<h4 class="mt-5">NGO Food Requests</h4>
+
+<div class="table-responsive">
+<table class="table table-bordered">
+
+    <thead class="table-success">
+        <tr>
+            <th>Food</th>
+            <th>NGO Name</th>
+            <th>Match Score</th>
+            <th>Status</th>
+            <th>Action</th>
+            <th>Pickup QR</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for item in requests %}
+
+        <tr>
+            <td>{{ item.food_name }}</td>
+            <td>{{ item.ngo_name }}</td>
+            <td>{{ item.match_score }}%</td>
+            <td>{{ item.status }}</td>
+
+            <td>
+                {% if item.status == "pending" %}
+
+                <form method="POST"
+                      class="d-inline"
+                      action="{{ url_for(
+                          'handle_request',
+                          request_id=item.id,
+                          action='approve'
+                      ) }}">
+
+                    <button class="btn btn-success btn-sm">
+                        Approve
+                    </button>
+                </form>
+
+                <form method="POST"
+                      class="d-inline"
+                      action="{{ url_for(
+                          'handle_request',
+                          request_id=item.id,
+                          action='reject'
+                      ) }}">
+
+                    <button class="btn btn-danger btn-sm">
+                        Reject
+                    </button>
+                </form>
+
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+
+            <td>
+                {% if item.delivery_id %}
+
+                    <a href="{{ url_for(
+                        'delivery_qr',
+                        delivery_id=item.delivery_id
+                    ) }}" class="btn btn-sm btn-outline-success">
+
+                        View QR
+
+                    </a>
+
+                {% else %}
+                    Not assigned
+                {% endif %}
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="6" class="text-center">
+                No NGO requests received.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

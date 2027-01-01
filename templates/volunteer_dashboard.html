@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Volunteer Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center">
+
+    <h2>Volunteer Dashboard</h2>
+
+    <a href="{{ url_for('scan_qr') }}"
+       class="btn btn-outline-success">
+
+        Scan QR Code
+
+    </a>
+
+</div>
+
+<p class="text-muted">
+    Accept approved deliveries and verify food pickup.
+</p>
+
+
+<h4 class="mt-4">Available Deliveries</h4>
+
+<div class="table-responsive">
+
+<table class="table table-bordered">
+
+    <thead class="table-success">
+
+        <tr>
+            <th>Food</th>
+            <th>Quantity</th>
+            <th>Restaurant</th>
+            <th>NGO</th>
+            <th>Location</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for item in available %}
+
+        <tr>
+
+            <td>{{ item.food_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.restaurant_name }}</td>
+            <td>{{ item.ngo_name }}</td>
+            <td>{{ item.location }}</td>
+
+            <td>
+
+                <form method="POST"
+                      action="{{ url_for(
+                          'accept_delivery',
+                          request_id=item.request_id
+                      ) }}">
+
+                    <button class="btn btn-success btn-sm">
+                        Accept
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="6">
+                No approved deliveries available.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+
+<h4 class="mt-5">My Deliveries</h4>
+
+<div class="table-responsive">
+
+<table class="table table-bordered">
+
+    <thead class="table-success">
+
+        <tr>
+            <th>Delivery ID</th>
+            <th>Food Name</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for delivery in deliveries %}
+
+        <tr>
+
+            <td>{{ delivery.id }}</td>
+            <td>{{ delivery.food_name }}</td>
+            <td>{{ delivery.location }}</td>
+            <td>{{ delivery.status }}</td>
+
+            <td>
+
+                {% if delivery.status == "assigned" %}
+
+                    <a href="{{ url_for(
+                        'delivery_qr',
+                        delivery_id=delivery.id
+                    ) }}"
+                    class="btn btn-outline-success btn-sm">
+
+                        Show QR
+
+                    </a>
+
+                {% elif delivery.status == "picked_up" %}
+
+                    <form method="POST"
+                          action="{{ url_for(
+                              'complete_delivery',
+                              delivery_id=delivery.id
+                          ) }}">
+
+                        <button class="btn btn-success btn-sm">
+                            Mark Delivered
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <span class="text-success">Completed</span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">
+                No deliveries accepted yet.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

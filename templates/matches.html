@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Smart NGO Matching{% endblock %}
+
+{% block content %}
+
+<h2>Smart NGO Matching Results</h2>
+
+<div class="alert alert-info">
+
+    Our matching algorithm uses:
+
+    <ul>
+        <li>Distance – 40%</li>
+        <li>Food Category – 30%</li>
+        <li>NGO Capacity – 30%</li>
+    </ul>
+
+    Missing coordinates receive a neutral distance score.
+
+</div>
+
+<div class="card p-3 mb-4">
+
+    <h4>{{ donation.food_name }}</h4>
+
+    <p>Category: {{ donation.category }}</p>
+
+    <p>Quantity: {{ donation.quantity }} meals</p>
+
+    <p>Location: {{ donation.location }}</p>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered">
+
+    <thead class="table-success">
+
+        <tr>
+            <th>NGO Name</th>
+            <th>Distance</th>
+            <th>Category Match</th>
+            <th>Capacity</th>
+            <th>Match Score</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for ngo in ngos %}
+
+        <tr>
+
+            <td>{{ ngo.name }}</td>
+
+            <td>
+                {% if ngo.match.distance is not none %}
+                    {{ ngo.match.distance }} km
+                {% else %}
+                    Not provided
+                {% endif %}
+            </td>
+
+            <td>
+                {% if ngo.match.category_compatible %}
+                    <span class="text-success">Compatible</span>
+                {% else %}
+                    <span class="text-danger">Not compatible</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if ngo.match.capacity_sufficient %}
+                    Sufficient
+                {% else %}
+                    Insufficient
+                {% endif %}
+            </td>
+
+            <td>
+                <strong>{{ ngo.match.score }}%</strong>
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">
+                No NGOs registered yet.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+<a href="{{ url_for('restaurant_dashboard') }}"
+   class="btn btn-secondary">
+    Back to Dashboard
+</a>
+
+{% endblock %}

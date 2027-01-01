@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Administrator Dashboard</h2>
+
+<p class="text-muted">
+    Monitor the complete food donation platform.
+</p>
+
+<div class="row g-4 mt-3">
+
+    {% for label, value in [
+        ('Total Users', stats.total_users),
+        ('Restaurants', stats.total_restaurants),
+        ('NGOs', stats.total_ngos),
+        ('Volunteers', stats.total_volunteers),
+        ('Total Donations', stats.total_donations),
+        ('Pending Requests', stats.pending_requests),
+        ('Completed Deliveries', stats.completed_deliveries),
+        ('Meals Distributed', stats.meals_distributed)
+    ] %}
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <h3>{{ value }}</h3>
+
+            <p>{{ label }}</p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<h4 class="mt-5">Recent Donations</h4>
+
+<div class="table-responsive">
+
+<table class="table table-bordered">
+
+    <thead class="table-success">
+
+        <tr>
+            <th>Food</th>
+            <th>Restaurant</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Created At</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for donation in recent %}
+
+        <tr>
+            <td>{{ donation.food_name }}</td>
+            <td>{{ donation.restaurant_name }}</td>
+            <td>{{ donation.quantity }}</td>
+            <td>{{ donation.status }}</td>
+            <td>{{ donation.created_at }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">No donations available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

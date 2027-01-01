@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login - FoodBridge
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="text-center mb-4">
+        User Login
+    </h2>
+
+    <form method="POST">
+
+        <label>Email</label>
+
+        <input type="email"
+               name="email"
+               class="form-control mb-3"
+               required>
+
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               class="form-control mb-3"
+               required>
+
+
+        <button type="submit"
+                class="btn btn-success w-100">
+
+            Login
+
+        </button>
+
+    </form>
+
+    <p class="text-center mt-3">
+
+        Don't have an account?
+
+        <a href="{{ url_for('register') }}">
+            Register
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}

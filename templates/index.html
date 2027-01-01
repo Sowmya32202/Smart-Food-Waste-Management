@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home - FoodBridge
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Smart Food Waste Management System</h1>
+
+    <p>
+        Connecting restaurants, NGOs and volunteers
+        to reduce food waste and help needy people.
+    </p>
+
+    {% if current_user %}
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-light btn-lg">
+            Go to Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('register') }}"
+           class="btn btn-light btn-lg">
+            Get Started
+        </a>
+
+        <a href="{{ url_for('login') }}"
+           class="btn btn-outline-light btn-lg">
+            Login
+        </a>
+
+    {% endif %}
+
+</section>
+
+
+<h2 class="text-center mt-5 mb-4">
+    Our Platform Impact
+</h2>
+
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h2>{{ stats.total_donations }}</h2>
+            <p>Total Donations</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h2>{{ stats.total_ngos }}</h2>
+            <p>Registered NGOs</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h2>{{ stats.completed_deliveries }}</h2>
+            <p>Completed Deliveries</p>
+        </div>
+    </div>
+
+</div>
+
+
+<h2 class="text-center mt-5 mb-4">
+    How Our System Works
+</h2>
+
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>Restaurants</h4>
+            <p>Upload surplus food details.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>NGOs</h4>
+            <p>View and request available food.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>Volunteers</h4>
+            <p>Collect and deliver food.</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

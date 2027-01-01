@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Add Food Donation{% endblock %}
+
+{% block content %}
+
+<div class="form-container wide">
+
+    <h2 class="text-center mb-4">
+        Add Surplus Food
+    </h2>
+
+    <form method="POST">
+
+        <label>Food Name</label>
+        <input type="text"
+               name="food_name"
+               class="form-control mb-3"
+               required>
+
+        <label>Food Category</label>
+
+        <select name="category"
+                class="form-select mb-3"
+                required>
+
+            <option>Vegetarian</option>
+            <option>Non-vegetarian</option>
+            <option>Bakery</option>
+            <option>Fruits</option>
+            <option>Packaged food</option>
+            <option>Other</option>
+
+        </select>
+
+        <label>Quantity (Meals)</label>
+
+        <input type="number"
+               name="quantity"
+               class="form-control mb-3"
+               min="1"
+               required>
+
+        <label>Pickup Location</label>
+
+        <input type="text"
+               name="location"
+               class="form-control mb-3"
+               required>
+
+        <label>Pickup Deadline</label>
+
+        <input type="datetime-local"
+               name="pickup_deadline"
+               class="form-control mb-3"
+               required>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <label>Latitude (Optional)</label>
+
+                <input type="number"
+                       step="any"
+                       name="latitude"
+                       class="form-control mb-3">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Longitude (Optional)</label>
+
+                <input type="number"
+                       step="any"
+                       name="longitude"
+                       class="form-control mb-3">
+
+            </div>
+
+        </div>
+
+        <label>Description</label>
+
+        <textarea name="description"
+                  class="form-control mb-3"
+                  rows="3"></textarea>
+
+        <div class="alert alert-warning small">
+            Enter accurate preparation and storage details.
+            The pickup deadline does not guarantee food safety.
+        </div>
+
+        <button class="btn btn-success w-100">
+            Submit Donation
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

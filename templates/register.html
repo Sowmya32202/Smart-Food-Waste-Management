@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register - FoodBridge
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="text-center mb-4">
+        Create Account
+    </h2>
+
+    <form method="POST">
+
+        <label>Name / Organization Name</label>
+
+        <input type="text"
+               name="name"
+               class="form-control mb-3"
+               required>
+
+
+        <label>Email</label>
+
+        <input type="email"
+               name="email"
+               class="form-control mb-3"
+               required>
+
+
+        <label>Phone Number</label>
+
+        <input type="text"
+               name="phone"
+               class="form-control mb-3">
+
+
+        <label>Password (minimum 8 characters)</label>
+
+        <input type="password"
+               name="password"
+               class="form-control mb-3"
+               minlength="8"
+               required>
+
+
+        <label>Select Role</label>
+
+        <select name="role"
+                id="role"
+                class="form-select mb-3"
+                required>
+
+            <option value="">Select Role</option>
+
+            <option value="restaurant">
+                Restaurant / Donor
+            </option>
+
+            <option value="ngo">
+                NGO
+            </option>
+
+            <option value="volunteer">
+                Volunteer
+            </option>
+
+        </select>
+
+
+        <div id="ngoFields" class="d-none">
+
+            <h5>NGO Information</h5>
+
+            <label>Food Capacity (Meals)</label>
+
+            <input type="number"
+                   name="capacity"
+                   class="form-control mb-3"
+                   min="1"
+                   value="50">
+
+
+            <label>Accepted Food Categories</label>
+
+            <input type="text"
+                   name="accepted_categories"
+                   class="form-control mb-3"
+                   value="all">
+
+
+            <label>Latitude</label>
+
+            <input type="number"
+                   step="any"
+                   name="latitude"
+                   class="form-control mb-3">
+
+
+            <label>Longitude</label>
+
+            <input type="number"
+                   step="any"
+                   name="longitude"
+                   class="form-control mb-3">
+
+        </div>
+
+
+        <button type="submit"
+                class="btn btn-success w-100 mt-3">
+
+            Register
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
